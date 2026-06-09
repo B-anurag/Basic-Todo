@@ -1,0 +1,267 @@
+/* Step 1: base page reset. */
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	color: #10213a;
+	background:
+		radial-gradient(circle at top left, rgba(255, 184, 77, 0.22), transparent 30%),
+		linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+/* Step 2: center the app card on the page. */
+.page-shell {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+}
+
+.app-card {
+	width: min(720px, 100%);
+	background: rgba(255, 255, 255, 0.88);
+	border: 1px solid rgba(16, 33, 58, 0.08);
+	border-radius: 24px;
+	padding: 24px;
+	box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+}
+
+/* Step 3: title and intro text. */
+.hero-copy h1 {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 3.25rem);
+	line-height: 1.05;
+}
+
+.eyebrow {
+	margin: 0 0 8px;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: #d97706;
+}
+
+.subtitle {
+	margin: 12px 0 0;
+	color: #51607a;
+}
+
+/* Step 4: form styles for adding tasks. */
+.task-form {
+	display: flex;
+	gap: 12px;
+	margin-top: 20px;
+	flex-wrap: wrap;
+}
+
+.task-form input {
+	flex: 1 1 240px;
+	border: 1px solid #cbd5e1;
+	border-radius: 14px;
+	padding: 12px 14px;
+	outline: none;
+}
+
+.task-form input:focus {
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.task-form button,
+.delete-button,
+.tick-box {
+	border: none;
+	border-radius: 14px;
+	font-weight: 700;
+}
+
+.task-form button {
+	padding: 0 18px;
+	min-height: 46px;
+	background: #0f172a;
+	color: #fff;
+}
+
+/* Step 5: summary, notices, and list layout. */
+.meta-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+	color: #64748b;
+	font-size: 0.95rem;
+}
+
+.notice {
+	margin-top: 16px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: #f8fafc;
+	color: #475569;
+}
+
+.notice.error {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+.task-list {
+	list-style: none;
+	padding: 0;
+	margin: 16px 0 0;
+	display: grid;
+	gap: 12px;
+}
+
+.task-item {
+	display: grid;
+	grid-template-columns: 44px 1fr auto;
+	gap: 12px;
+	align-items: center;
+	padding: 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	background: #fff;
+	transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.task-item.complete {
+	opacity: 0.85;
+}
+
+.task-item:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+	border-color: rgba(59,130,246,0.12);
+}
+
+/* Step 6: task text and action buttons. */
+.tick-box {
+	width: 44px;
+	height: 44px;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	display: grid;
+	place-items: center;
+	font-weight: 700;
+	transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+/* SVG check styles and animation */
+.tick-box svg {
+	display: block;
+	width: 18px;
+	height: 18px;
+	color: transparent;
+	transform: scale(0.85) rotate(-10deg);
+	transition: transform 180ms cubic-bezier(.2,.9,.2,1), color 180ms ease, opacity 180ms ease;
+	opacity: 0;
+}
+
+.tick-box .check {
+	transition: fill 180ms ease;
+}
+
+.task-text h3 {
+	margin: 0;
+	word-break: break-word;
+}
+
+.task-item.complete .task-text h3 {
+	text-decoration: line-through;
+	color: #94a3b8;
+}
+
+.tick-box:hover {
+	transform: translateY(-2px);
+	border-color: #60a5fa;
+}
+
+.tick-box.completed {
+	background: linear-gradient(90deg,#bbf7d0,#86efac);
+	border-color: #4ade80;
+	box-shadow: 0 6px 20px rgba(34,197,94,0.12);
+}
+
+.tick-box.completed svg {
+	color: #14532d;
+	transform: scale(1) rotate(0deg);
+	opacity: 1;
+}
+
+.tick-box:focus {
+	outline: none;
+	box-shadow: 0 0 0 6px rgba(59,130,246,0.12);
+	border-color: #60a5fa;
+}
+
+.task-text p {
+	margin: 4px 0 0;
+	color: #64748b;
+}
+
+.delete-button {
+	padding: 10px 14px;
+	background: #fee2e2;
+	color: #b91c1c;
+	transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.delete-button:hover {
+	transform: translateY(-2px);
+	background: #fecaca;
+}
+
+/* subtle fade-in for newly added tasks */
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.task-list > li {
+	animation: fadeInUp 220ms ease both;
+}
+
+/* Step 7: small-screen adjustments. */
+@media (max-width: 640px) {
+	.app-card {
+		padding: 18px;
+	}
+
+	.task-form,
+	.task-item {
+		grid-template-columns: 1fr;
+	}
+
+	.tick-box,
+	.delete-button,
+	.task-form button {
+		width: 100%;
+	}
+
+	.meta-row {
+		flex-direction: column;
+	}
+}
